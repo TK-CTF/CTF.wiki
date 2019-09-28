@@ -6,6 +6,6 @@ Library And Tools For CTF
 Ubuntu(WSL) 18.04  
 Python      3.7.4  
 Vim         8.0  
-# Tools
-Node.js
-curl
+# Web
+Node.js  
+curl  
