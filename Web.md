@@ -3,7 +3,12 @@
 - curl  
 - Hashpump  
 - F12
+# Cross-site Scripting(XSS)
+
 # SQL Injection
+## テクニック
+1. `' OR 0=0 -- `
+2. INFORMATION_SCHEMAからusers表の定義を取得
 ## 影響
 1. エラーメッセージ経由の情報漏洩
 2. UNION SELECTを用いた情報漏洩
