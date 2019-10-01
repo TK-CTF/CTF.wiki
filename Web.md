@@ -1,25 +1,43 @@
+# PHP
+`/test.php?a=test`
 # Tool
 - Node.js  
 - curl  
 - Hashpump  
 - F12
 # Cross-site Scripting(XSS)
-
+## 影響
+- Cookie値の盗み出し(受動的攻撃)  
+- 画面の書き換え
+- その他のJavaScriptによる攻撃
+## 対策
+- **要素内容なら`<`と`&`をエスケープ**
+- **属性値なら`"`で囲って`<`と`"`と`&`をエスケープ**
+- 入力値の妥当性検証
+- X-XSS-Protectionレスポンスヘッダ
+- HttpOnly属性
 # SQL Injection
 ## テクニック
-1. `' OR 0=0 -- `
-2. INFORMATION_SCHEMAからusers表の定義を取得
+- `' OR 0=0 -- `
+- INFORMATION_SCHEMAからusers表の定義を取得
 ## 影響
-1. エラーメッセージ経由の情報漏洩
-2. UNION SELECTを用いた情報漏洩
-3. 認証回避
-4. データ改竄
-5. OSコマンドの実行
-6. ファイルの読み書き
-7. HTTPリクエストにより他のサーバーを攻撃
+- エラーメッセージ経由の情報漏洩
+- UNION SELECTを用いた情報漏洩
+- **認証回避**
+- データ改竄
+- OSコマンドの実行
+- ファイルの読み書き
+- HTTPリクエストにより他のサーバーを攻撃
 ## 対策
-1. 入力値の妥当性検証
-2. 静的プレースホルダ
-3. (PD0)
-4. 詳細なエラーメッセージの抑止
-5. データベースの権限設定
+- 入力値の妥当性検証
+- **静的プレースホルダ**
+- (PD0)
+- 詳細なエラーメッセージの抑止
+- データベースの権限設定
+# URL上でOSコマンドを実行できる脆弱性
+## PHP
+`/test.cgi?hoge+-piyo`というURLと  
+`php test.cgi hoge -piyo`は等価
+## Perl
+`/test.pl/|ls`というURLと  
+`perl test.pl |ls`は等価
