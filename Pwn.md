@@ -39,10 +39,12 @@ Pwnでメインとなるのは実行可能ファイルをクラックすると�
 配点が鬼高いのがPwnの問題です。
 
 [A painter and a black cat](https://raintrees.net/projects/a-painter-and-a-black-cat/wiki/CTF_Pwn)
+
 Pwnの知識を割と体系的に学べると思います。
 一部内容が未完成ですが、何を知ればよいのかがかるのは大事かと。
 
 [The Linux Kernel](http://archive.linux.or.jp/JF/JFdocs/The-Linux-Kernel.html#toc1)
+
 Linuxカーネルの概要がサッと学べます。
 暇があれば読んでおいて損はないかも。
 ただ、結構専門用語使っているので、何も知らない状態では結構大変かも。
