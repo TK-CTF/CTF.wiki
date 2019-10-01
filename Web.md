@@ -29,9 +29,12 @@ XMLHttpRequestを用いて異なるオリジンに相手側の許可なしに送
 - Content-Typeヘッダは以下のいずれか
   - `application/x-www-form-urlencoded`
   - `multipart/form-data`
-  - `text/plain`  
-プリフライトリクエスト
-### テクニック
+  - `text/plain`
+
+条件を満たさない場合、(相手側の許可を得て)プリフライトリクエストを送る必要がある  
+認証情報を含むリクエストの場合、さらに以下の条件を課す  
+- XMLHttpRequestオブジェクトのwithCredentialsプロパティがtrue
+- レスポンスヘッダとしてAcess-Control-Arrow-Credentials:trueを返す
 ## Cross-Site Scripting(XSS)
 ### テクニック
 - 属性値(URL)のJavaScriptスキーム
