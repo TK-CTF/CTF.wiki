@@ -49,3 +49,22 @@ Pwnの知識を割と体系的に学べると思います。
 Linuxカーネルの概要がサッと学べます。
 暇があれば読んでおいて損はないかも。
 ただ、結構専門用語使っているので、何も知らない状態では結構大変かも。
+
+# 自分用メモ・コマンド集
+* gdb
+大体ももテクからの引用
+
+`(gdb) start/run` mainでとまる/とまらない
+
+breakpointまで処理の継続で`c`、breakpoint or 関数の終了まで継続の`fin`、特定のアドレスまでの`u *func+num/address`等がある
+
+`(gdb) si/ni` 関数に入る/入らない一命令実行
+
+`(gdb) i r $esp` display the information of resister $esp
+
+`(gdb) x/32wx $esp` esp以降32個word(4bite)単位で16進数(x)表示
+defaultは$eip
+
+x→iでdisassembleする
+
+`(gdb) i proc map` メモリマップの確認
