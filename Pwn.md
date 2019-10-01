@@ -101,7 +101,8 @@ n番目のセクションをダンプ `-xn` ちなみに後述のように名前
 共有ライブラリ・シンボルを表示 `-p .dynstr`
 
 pltの参照先 `-x .plt.got` アドレステーブル
-##objdump
+
+## objdump
 
 基本 `objdump -M intel a.out`
 
