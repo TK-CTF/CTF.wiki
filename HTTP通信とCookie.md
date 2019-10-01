@@ -1,8 +1,8 @@
 ## Tool
 - OWASP ZAP
 ## Summary
-サイト->サーバー/HTTPリクエスト
-サーバー->サイト/HTTPレスポンス
+サイト->サーバー/HTTPリクエスト  
+サーバー->サイト/HTTPレスポンス  
 # HTTPリクエスト
 - GET
 - POST
