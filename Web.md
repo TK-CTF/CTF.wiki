@@ -11,7 +11,7 @@
 9. [Directory Traversal](https://github.com/TK-CTF/CTF/wiki/Web#directory-traversal)
 - [Prototype Pollution Attack]()
 - [Race Condition]()
-- [XML External Entity(XXE)]()
+- [XML External Entity(XXE)](https://github.com/TK-CTF/CTF/wiki/Web/_edit#xml-external-entityxxe)
 - [Directory Brute-Force Attack]()
 - [CSS Injection]()
 - [Hash length extension attack]()
@@ -179,6 +179,16 @@ XMLHttpRequestを用いて異なるオリジンに相手側の許可なしに送
 ## Insecure Deserialization
 - **Serialize**/アプリケーション内部の構造を持ったデータを保存転送する目的でバイト列に変換すること
 - **Deserialize**/Serializeされたデータから元のデータに戻すこと
+### テクニック
+- PHPGGC
+- Pickle RCE
+- PHP
+  - デストラクタ
+  - unserialize_callback_func
+  - __wakeup
+  - __toString(マジックメソッド)
+- Java
+  - readObject
 ### 影響
 - **OSコマンドの実行**
 - 情報漏洩
@@ -186,6 +196,15 @@ XMLHttpRequestを用いて異なるオリジンに相手側の許可なしに送
 - 不正な機能実行
 - 他サイトへの攻撃(踏み台)
 - 暗号通貨の採掘(マイニング)
+### 対策
+- Serialize形式ではなくJSON形式によりデータを受け渡す
+- Cookieやhiddenパラメータではなくセッション変数など書き換えできない形でSerialize形式のデータを受け渡す
+- HMACなどの改竄検知の仕組みを導入してデータが改竄されてないことを確認する
+## XML External Entity(XXE)
+### 対策
+- XMLの代わりにJSONを用いる
+- libxml2のバージョン2.9以降を用いる
+- **`libxml_disable_entity_loader(true)`を呼び出す**
 ## URL上でOSコマンドを実行できる脆弱性
 ### PHP
 `/test.cgi?hoge+-piyo`というURLと  
