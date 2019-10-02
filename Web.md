@@ -1,3 +1,10 @@
+## Index
+- [Cross-Site Scripting(XSS)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-scriptingxss)
+- [SQL Injection](https://github.com/TK-CTF/CTF/wiki/Web#sql-injection)  
+- [Cross-Site Request Forgery(CSRF)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-request-forgerycsrf)
+- [Directory Traversal](https://github.com/TK-CTF/CTF/wiki/Web#directory-traversal)
+- [OS Command Injection](https://github.com/TK-CTF/CTF/wiki/Web#os-command-injection)
+- [Remote Code Execution(RCE)](https://github.com/TK-CTF/CTF/wiki/Web#remote-code-executionrce)
 ## PHP
 `/test.php?a=test`
 ## Tool
@@ -137,6 +144,8 @@ XMLHttpRequestを用いて異なるオリジンに相手側の許可なしに送
   - asp
   - aspx
   - jsp
+  - html(SSI:Server Side Include)
+  - 多重拡張子
 - `eval()`
 ### 影響
 - **OSコマンドの実行**
@@ -146,6 +155,8 @@ XMLHttpRequestを用いて異なるオリジンに相手側の許可なしに送
 - サーバー上での暗号通貨の採掘(マイニング)
 ### 対策
 - アップロードしたファイルを公開ディレクトリに保存しない
+##
+###
 ## URL上でOSコマンドを実行できる脆弱性
 ### PHP
 `/test.cgi?hoge+-piyo`というURLと  
