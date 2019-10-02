@@ -1,17 +1,32 @@
 ## Index
-- [Cross-Site Scripting(XSS)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-scriptingxss)
-- [SQL Injection](https://github.com/TK-CTF/CTF/wiki/Web#sql-injection)  
+### CTFでよく出題される脆弱性
+1. [SQL Injection](https://github.com/TK-CTF/CTF/wiki/Web#sql-injection)
+2. [Remote Code Execution(RCE)](https://github.com/TK-CTF/CTF/wiki/Web#remote-code-executionrce)
+3. [Cross-Site Scripting(XSS)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-scriptingxss)
+4. [OS Command Injection](https://github.com/TK-CTF/CTF/wiki/Web#os-command-injection)
+5. [Server-Side Request Forgery](https://github.com/TK-CTF/CTF/wiki/Web/_edit#server-side-request-forgery)
+6. [Local/Remote File Inclusion]()
+7. [Insecure Deserialization](https://github.com/TK-CTF/CTF/wiki/Web/_edit#insecure-deserialization)
+8. [Server-Side Template Injection]()
+9. [Directory Traversal](https://github.com/TK-CTF/CTF/wiki/Web#directory-traversal)
+- [Prototype Pollution Attack]()
+- [Race Condition]()
+- [XML External Entity(XXE)]()
+- [Directory Brute-Force Attack]()
+- [CSS Injection]()
+- [Hash length extension attack]()
+- [LDAP Injection]()
+
+5~8 \-については要確認
+### その他の脆弱性
 - [Cross-Site Request Forgery(CSRF)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-request-forgerycsrf)
-- [Directory Traversal](https://github.com/TK-CTF/CTF/wiki/Web#directory-traversal)
-- [OS Command Injection](https://github.com/TK-CTF/CTF/wiki/Web#os-command-injection)
-- [Remote Code Execution(RCE)](https://github.com/TK-CTF/CTF/wiki/Web#remote-code-executionrce)
 ## PHP
 `/test.php?a=test`
 ## Tool
-- Node.js  
-- curl  
-- Hashpump  
-- F12
+- Node.js 10.16.3
+- curl(?)
+- Hashpump(?)
+- F12(?)
 ## 受動的攻撃
 ### Same Origin Policy
 クライアントスクリプトからまたがったアクセスを以下の条件を満たす場合に制限する
@@ -47,8 +62,9 @@ XMLHttpRequestを用いて異なるオリジンに相手側の許可なしに送
 - 属性値(URL)のJavaScriptスキーム
 - イベントハンドラ
 - script要素内の文字列リテラル
+- Service Worker(?)
 ### 影響
-- Cookie値の盗み出し(受動的攻撃)  
+- Cookie値の盗み出し(受動的攻撃)
 - 画面の書き換え
 - その他のJavaScriptによる攻撃
 ### 対策
@@ -155,8 +171,21 @@ XMLHttpRequestを用いて異なるオリジンに相手側の許可なしに送
 - サーバー上での暗号通貨の採掘(マイニング)
 ### 対策
 - アップロードしたファイルを公開ディレクトリに保存しない
-##
-###
+## Server-Side Request Forgery
+### テクニック
+- AWS CLIへのアクセス
+- gopherプロトコル(MySQL)
+- Docker/Kubernetesの呼び出し
+## Insecure Deserialization
+- **Serialize**/アプリケーション内部の構造を持ったデータを保存転送する目的でバイト列に変換すること
+- **Deserialize**/Serializeされたデータから元のデータに戻すこと
+### 影響
+- **OSコマンドの実行**
+- 情報漏洩
+- サイト改竄
+- 不正な機能実行
+- 他サイトへの攻撃(踏み台)
+- 暗号通貨の採掘(マイニング)
 ## URL上でOSコマンドを実行できる脆弱性
 ### PHP
 `/test.cgi?hoge+-piyo`というURLと  
