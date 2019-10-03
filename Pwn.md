@@ -34,29 +34,81 @@ Pwnでメインとなるのは実行可能ファイルをクラックすると�
 
 取り敢えず良し悪しは分からないですが僕が今勉強してるサイトを載せときます。
 
-[ksnctf](http://ksnctf.sweetduet.info/)
+<br />
 
-問題があります。
+[ksnctf](http://ksnctf.sweetduet.info/)
+　問題があります。
 配点が鬼高いのがPwnの問題です。
 
 [A painter and a black cat](https://raintrees.net/projects/a-painter-and-a-black-cat/wiki/CTF_Pwn)
-
-Pwnの知識を割と体系的に学べると思います。
+　Pwnの知識を割と体系的に学べると思います。
 一部内容が未完成ですが、何を知ればよいのかがかるのは大事かと。
 
 [The Linux Kernel](http://archive.linux.or.jp/JF/JFdocs/The-Linux-Kernel.html#toc1)
-
-Linuxカーネルの概要がサッと学べます。
+　Linuxカーネルの概要がサッと学べます。
 暇があれば読んでおいて損はないかも。
 ただ、結構専門用語使っているので、何も知らない状態では結構大変かも。
 
+## ELF機構 - 脆弱性とメタとメタのメタ
+
+pwn考えるべきことは**どこを攻撃するか(ELFの脆弱性)**と**どうやって攻撃するか(codeの脆弱性)**と**何を奪取するか**です。
+
+右から左に進めると思います。
+
+取り敢えず、ELFのメジャーな脆弱性とそのメタ、さらにそのメタのメタを紹介します。
+
+<br />
+
+* 遅延バインド (lazy binding) - Partial RELRO と Full RELRO
+
+　・共有ライブラリの関数が呼び出された初回に.plt.gotが設定される
+
+　・.pltは.plt.gotを参考にしてjumpする
+
+　・そのため.plt.gotを書き換えれば (GOT overwrite) 共有ライブラリの関数が呼ばれる際にフックして任意の関数(system()等)にjumpさせられるのでは？
+
+　・対策：NXbitによってセクションごとに権限付与 & Full RELROによって遅延リンクを止め、.gotを参照することで対策
+.gotはファイル実行時に設定され、すぐさまNXbitで書き込み禁止権限が付与される
+
+  ・対策の対策：Full RELRO ではGOT overwriteできない。よってスタックのリターンアドレスを奪うことになる。
+
+　・参考　[ももいろテクノロジー　RELROとformat string attackによるリターンアドレス書き換え](http://inaz2.hatenablog.com/entry/2014/04/30/173618)
+
+<br />
+
+* ASLR
+
+・スタック・ヒープ・共有ライブラリその他のアドレスがランダムになる(.got書き込み対策)
+
+* DEP 
+
+* PIE
+
+実行可能ファイルのベースアドレスがランダムになる
+
+* ASCII-armor
+
+共有ライブラリのアドレスが0x00を含むようになる。メモリ書き換えの阻止のためらしい
+
+* SSP
+
+canaryでスタックバッファオーバーフローを防ぐ
+
+__stack_chk_fail　とかいう関数があると有効らしい
+
+* 確認方法
+
+　・chesec.shでセキュリティ機構は確認できるらしい
+
+## 攻撃手法
+
 # 自分用メモ・コマンド集
-## ssh 
+## ssh - サーバーへの接続
 ログイン `$ssh user@host (-p portnumber)`
 
 ダウンロード `$scp user@host:/host/path /local/path`
 
-## gdb
+## gdb - デバッガ
 大体ももテクからの引用
 
 実行 `(gdb) start/run` mainでとまる/とまらない
@@ -84,7 +136,9 @@ Linuxカーネルの概要がサッと学べます。
 
 メモリマップ `(gdb) i proc map`
 
-## readelf
+シェル実行 `(gdb) shell cat /proc/pid/map` ちなみにこのコードはpidのメモリマップを表示する(i proc mapと異なりNXbit)
+
+## readelf - elfの表層解析
 
 ELFヘッダ `-h`
 
@@ -102,31 +156,9 @@ n番目のセクションをダンプ `-xn` ちなみに後述のように名前
 
 pltの参照先 `-x .plt.got` アドレステーブル
 
-## objdump
+## objdump - ダンプする
 
 基本 `objdump -M intel a.out`
 
 plt表示 `-d -j .plt` 動的リンクされた関数のラッパー
 機械語表示 `-d -j .text` -dはdisasの略
-
-## 遅延リンク
-* Partial RELRO
-
-共有ライブラリの関数が呼び出された一回目で.plt.gotが設定される
-
-.pltがそれを参考にしてjumpする
-
-.plt.gotを書き換えれば任意の関数にjumpさせられるのでは?
-→NXbitによってセクションごとに権限付与・Full RELROによって遅延リンクを止め.gotを参照することで対策
-
-## セキュリティ機構
-Full RELRO : 実行時にリンクする(共有ライブラリのアドレスを.pltに教える)。ちょい実行時に時間が
-
-ASLR : スタック・ヒープ・共有ライブラリのアドレスがランダムになる
-
-PIE : 実行可能ファイルのベースアドレスがランダムになる
-
-ASCII-armor : 共有ライブラリのアドレスが0x00を含むようになる。メモリ書き換えの阻止のためらしい
-
-SSP : canaryでスタックバッファオーバーフローを防ぐ
-
