@@ -11,7 +11,7 @@
 9. [Directory Traversal](https://github.com/TK-CTF/CTF/wiki/Web#directory-traversal)
 - [Prototype Pollution Attack]()
 - [Race Condition]()
-- [XML External Entity(XXE)](https://github.com/TK-CTF/CTF/wiki/Web/#xml-external-entityxxe)
+- [XML External Entity(XXE)](https://github.com/TK-CTF/CTF/wiki/Web#xml-external-entityxxe)
 - [Directory Brute-Force Attack]()
 - [CSS Injection]()
 - [Hash length extension attack]()
