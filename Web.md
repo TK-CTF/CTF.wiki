@@ -5,7 +5,7 @@
 3. [Cross-Site Scripting(XSS)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-scriptingxss)
 4. [OS Command Injection](https://github.com/TK-CTF/CTF/wiki/Web#os-command-injection)
 5. [Server-Side Request Forgery](https://github.com/TK-CTF/CTF/wiki/Web/_edit#server-side-request-forgery)
-6. [Local/Remote File Inclusion]()
+6. [Local/Remote File Inclusion](https://github.com/TK-CTF/CTF/wiki/Web/_edit#localremote-file-inclusion)
 7. [Insecure Deserialization](https://github.com/TK-CTF/CTF/wiki/Web/_edit#insecure-deserialization)
 8. [Server-Side Template Injection]()
 9. [Directory Traversal](https://github.com/TK-CTF/CTF/wiki/Web#directory-traversal)
@@ -63,6 +63,7 @@ XMLHttpRequestを用いて異なるオリジンに相手側の許可なしに送
 - イベントハンドラ
 - script要素内の文字列リテラル
 - Service Worker(?)
+- アップロードしたファイルをHTMLとして認識させる
 ### 影響
 - Cookie値の盗み出し(受動的攻撃)
 - 画面の書き換え
@@ -205,6 +206,19 @@ XMLHttpRequestを用いて異なるオリジンに相手側の許可なしに送
 - XMLの代わりにJSONを用いる
 - libxml2のバージョン2.9以降を用いる
 - **`libxml_disable_entity_loader(true)`を呼び出す**
+## Local/Remote File Inclusion
+### テクニック
+- PHP入力ストリーム
+- data:ストリームラッパー
+### 影響
+- Webサーバー内のファイルの閲覧による情報漏洩
+- 任意スクリプトの実行
+  - サイト改竄
+  - 不正な機能実行
+  - 他サイトへの攻撃(踏み台)
+### 対策
+- 外部からファイル名を指定する仕様を避ける
+- ファイル名を英数字に限定する
 ## URL上でOSコマンドを実行できる脆弱性
 ### PHP
 `/test.cgi?hoge+-piyo`というURLと  
