@@ -49,7 +49,10 @@ Pwnでメインとなるのは実行可能ファイルをクラックすると�
 暇があれば読んでおいて損はないかも。
 ただ、結構専門用語使っているので、何も知らない状態では結構大変かも。
 
-## ELF機構 - 脆弱性とメタとメタのメタ
+[Reversingとかpwnとかを解くときのメモ(かきかけ)](http://satos.hatenablog.jp/?page=1481554800)
+　ここに書いてあることが大体書いてあります。
+
+# ELF機構 - 脆弱性とメタとメタのメタ
 
 pwn考えるべきことは**どこを攻撃するか(ELFの脆弱性)**と**どうやって攻撃するか(codeの脆弱性)**と**何を奪取するか**です。
 
@@ -59,48 +62,76 @@ pwn考えるべきことは**どこを攻撃するか(ELFの脆弱性)**と**ど
 
 <br />
 
-* 遅延バインド (lazy binding) - Partial RELRO と Full RELRO
+## 遅延バインド (lazy binding) - Partial RELRO と Full RELRO
 
-　・共有ライブラリの関数が呼び出された初回に.plt.gotが設定される
+* 共有ライブラリの関数が呼び出された初回に.plt.gotが設定される
 
-　・.pltは.plt.gotを参考にしてjumpする
+* .pltは.plt.gotを参考にしてjumpする
 
-　・そのため.plt.gotを書き換えれば (GOT overwrite) 共有ライブラリの関数が呼ばれる際にフックして任意の関数(system()等)にjumpさせられるのでは？
+* そのため.plt.gotを書き換えれば (GOT overwrite) 共有ライブラリの関数が呼ばれる際にフックして任意の関数(system()等)にjumpさせられるのでは？
 
-　・対策：NXbitによってセクションごとに権限付与 & Full RELROによって遅延リンクを止め、.gotを参照することで対策
+* 対策：NXbitによってセクションごとに権限付与 & Full RELROによって遅延リンクを止め、.gotを参照することで対策
 .gotはファイル実行時に設定され、すぐさまNXbitで書き込み禁止権限が付与される
 
-  ・対策の対策：Full RELRO ではGOT overwriteできない。よってスタックのリターンアドレスを奪うことになる。
+ * 対策の対策：Full RELRO ではGOT overwriteできない。よってスタックのリターンアドレスを奪う(Return-to-libc)等。
 
-　・参考　[ももいろテクノロジー　RELROとformat string attackによるリターンアドレス書き換え](http://inaz2.hatenablog.com/entry/2014/04/30/173618)
+* 参考　[ももいろテクノロジー　RELROとformat string attackによるリターンアドレス書き換え](http://inaz2.hatenablog.com/entry/2014/04/30/173618)
 
-<br />
+## DEP 
+* eipがメモリ領域(heap,stack)に入ったとたんに強制終了させる
+* BOF対策：shellcode実行を阻止させる
+* 対策の対策：Return-to-libc, ROP
+* 参考 [DEPの仕組みとその回避手法](https://www.atmarkit.co.jp/ait/articles/1410/15/news004.html)
 
-* ASLR
+## ASLR
 
-・スタック・ヒープ・共有ライブラリその他のアドレスがランダムになる(.got書き込み対策)
+* stack,heap,共有ライブラリその他のアドレスがランダムになる(.got書き込み対策)
+* 通常のheapの開始アドレスは、0x0804XXXXとかになるが、ASLRだと0xfXXXXXXXで始まるアドレスになる
 
-* DEP 
 
-* PIE
+## PIE
+* 実行可能ファイルそのもののベースアドレスがランダムになる
+* GDBで見た時アドレスが小さな値になる(相対アドレスを示しているため)
 
-実行可能ファイルのベースアドレスがランダムになる
+## ASCII-armor
 
-* ASCII-armor
+* 共有ライブラリのアドレスが0x00を含むようになる。メモリ書き換えの阻止のためらしい
 
-共有ライブラリのアドレスが0x00を含むようになる。メモリ書き換えの阻止のためらしい
+## SSP
 
-* SSP
+* canaryでスタックバッファオーバーフローを防ぐ
+* 関数呼び出し時にcanaryがpushされる。
+* __stack_chk_fail　とかいう関数がcanaryチェックとして呼び出される。
+* 対策の対策：いろいろある
+* 参考：[Improper Null Terminationを利用したSSP回避](http://inaz2.hatenablog.com/entry/2014/06/16/001809)
 
-canaryでスタックバッファオーバーフローを防ぐ
+## 確認方法
 
-__stack_chk_fail　とかいう関数があると有効らしい
+* chesec.shでセキュリティ機構は確認できるらしい
 
-* 確認方法
+# 攻撃手法
 
-　・chesec.shでセキュリティ機構は確認できるらしい
+## バッファオーバーフロー(BOF)
 
-## 攻撃手法
+strncpy()とかがやばいって話
+
+* Stack-based BOF
+
+* Heap-based BOF
+
+参考：[ヒープオーバーフローによるGOT overwriteをやってみる](http://inaz2.hatenablog.com/entry/2014/05/14/011448)
+
+## Heap系脆弱性
+* use-after-free
+参考*TODO：[use-after-freeによるGOT overwriteをやってみる](http://inaz2.hatenablog.com/entry/2014/06/18/215452)
+
+
+## ROP
+* プログラム中に（偶然）存在する、自分が実行したい短いマシン語を見つけて、制御を移す手法
+
+## Format String Bug (FSB)
+* printf(buf)とかがやばいって話
+* 参考：[Format String Exploitを試してみる](https://ptr-yudai.hatenablog.com/entry/2018/10/06/234120)
 
 # 自分用メモ・コマンド集
 ## ssh - サーバーへの接続
@@ -111,7 +142,7 @@ __stack_chk_fail　とかいう関数があると有効らしい
 ## gdb - デバッガ
 大体ももテクからの引用
 
-実行 `(gdb) start/run` mainでとまる/とまらない
+実行 `(gdb) start/run "arg"` mainでとまる/とまらない
 
 　breakpointまで処理の継続で`c`、breakpoint or 関数の終了まで継続の`fin`、特定のアドレスまで継続の`u *func+num/address`等がある
 
@@ -162,3 +193,22 @@ pltの参照先 `-x .plt.got` アドレステーブル
 
 plt表示 `-d -j .plt` 動的リンクされた関数のラッパー
 機械語表示 `-d -j .text` -dはdisasの略
+
+---
+以降TODO
+
+## radare2
+
+## rp++
+
+## checksec.sh
+
+## strace/ltrace
+
+## socat 
+
+## pwntools
+
+## nasm
+
+## metasploit
