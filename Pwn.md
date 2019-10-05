@@ -117,9 +117,12 @@ strncpy()とかがやばいって話
 
 * Stack-based BOF
 
+scanf()等でバッファサイズ以上の文字列を入力し、スタック領域を溢れさせてReturn Addressを書き換えたりする。
+
 * Heap-based BOF
 
 参考：[ヒープオーバーフローによるGOT overwriteをやってみる](http://inaz2.hatenablog.com/entry/2014/05/14/011448)
+参考：[英語できついけど頑張って](https://yannayl.github.io/glibc_malloc_for_exploiters/)
 
 ## Heap系脆弱性
 * use-after-free
@@ -169,6 +172,10 @@ strncpy()とかがやばいって話
 
 シェル実行 `(gdb) shell cat /proc/pid/map` ちなみにこのコードはpidのメモリマップを表示する(i proc mapと異なりNXbit)
 
+## gdb-peda - 拡張版gdb
+
+[チートシート](https://github.com/stmerry/gdb-peda-cheatsheet/blob/master/gdb-peda%20cheatsheet.pdf)
+
 ## readelf - elfの表層解析
 
 ELFヘッダ `-h`
@@ -197,18 +204,37 @@ plt表示 `-d -j .plt` 動的リンクされた関数のラッパー
 ---
 以降TODO
 
-## radare2
+## radare2 - gdbっぽいなにか
+
+よくわからん
+
+参考？　[radare2 覚書](https://takuzoo3868.hatenablog.com/entry/radare2_love)
 
 ## rp++
 
+[要勉強 - ROP stager + read/writeによるASLR+DEP回避](ROP stager + read/writeによるASLR+DEP回避)
+
 ## checksec.sh
 
-## strace/ltrace
+gdb-pedaに入ってるっぽいので略
+
+## strace/ltrace - 
 
 ## socat 
+
+## mmap
 
 ## pwntools
 
 ## nasm
 
-## metasploit
+## metasploit - ペネトレーションツール
+
+使えるようになると強そう
+
+[Tutorとしてよさげ](https://blog.amedama.jp/entry/2017/09/12/232729)
+
+<br />
+<br />
+
+因みに許可されていないサーバーでやると最悪法に触れるので厳禁
