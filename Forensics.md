@@ -10,6 +10,10 @@ ex)画像の中にテキスト，画像の中に画像
 ex) mount, fls, icat, strings  
 やっぱり，一筋縄ではいかなさそうなので，解きまくるしかなさそう  
 
+# Wordファイル
+Wordファイルは！ 実は！ zipで圧縮されたxmlだから解凍できます！  
+エーーーーーー  
+
 # Links
 https://qiita.com/knqyf263/items/6ebf06e27be7c48aab2e  
 https://digitaltravesia.jp/usamimihurricane/webhelp/_RESOURCE/MenuItem/another/anotherAboutSteganography.html  
