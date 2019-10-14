@@ -14,6 +14,12 @@ ex) mount, fls, icat, strings
 Wordファイルは！ 実は！ zipで圧縮されたxmlだから解凍できます！  
 エーーーーーー  
 
+# Network
+Wiresharkを使いましょう．これは基本です．  
+仕様を理解するか，もしくは調べましょう．  
+あと，Rubyとかで自分でパケット通信を書いた方が早いこともあるみたいです．そんなスキルないよT_T  
+
+
 # Links
 https://qiita.com/knqyf263/items/6ebf06e27be7c48aab2e  
 https://digitaltravesia.jp/usamimihurricane/webhelp/_RESOURCE/MenuItem/another/anotherAboutSteganography.html  
