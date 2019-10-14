@@ -99,15 +99,11 @@ syscpy()とかでアドレスをコピーされて共有ライブラリを呼び
 
 ## shellcodeの実行
 
-最も基本的な攻撃手法。/bin/shをexecveさせるshellcodeを実行させれば勝ち＝rootを奪える(elfにsuid bitがあればだけど)。
-
-[Linux x86用のシェルコードを書いてみる](http://inaz2.hatenablog.com/entry/2014/03/13/013056)
-
-[`(*(void (*)()) shellcode)()`とは](https://gist.github.com/miyagaw61/54991c90365b821a9d8592833963360d)　`(*(void (*)()) shellcode()` が何するか分かる？
-
-[x64でスタックバッファオーバーフローをやってみる](http://inaz2.hatenablog.com/entry/2014/07/04/001851)
-
-ヒント：shellcodeはバイト列
+最も基本的な攻撃手法。/bin/shをexecveさせるshellcodeを実行させれば勝ち＝rootを奪える(elfにsuid bitがあればだけど)。 
+ 
+参考：[Linux x86用のシェルコードを書いてみる](http://inaz2.hatenablog.com/entry/2014/03/13/013056)  
+　　　[`(*(void (*)()) shellcode)()`とは](https://gist.github.com/miyagaw61/54991c90365b821a9d8592833963360d)　`(*(void (*)()) shellcode()` が何するか分かる？　ヒント：shellcodeはバイト列  
+　　　[x64でスタックバッファオーバーフローをやってみる](http://inaz2.hatenablog.com/entry/2014/07/04/001851)  
 
 * x86用shellcode
 
@@ -266,15 +262,16 @@ gdb-pedaに入ってるっぽいので略
 
 ググって
 
-## socat 
+## socat - 再現してくれる
 
-ググって
+要：[socat+gdb(+peda)でexploitのデバッグを行う方法](http://ymduu.hatenablog.com/entry/2016/08/15/010029)  
+pwntoolsも使ってる
 
-## mmap
+## pwntools - なんか便利そう
 
-## pwntools
+Writeup見ながら覚える
 
-## nasm
+## nasm - script作ってくれるらしい
 
 ## metasploit - ペネトレーションツール
 
@@ -286,3 +283,27 @@ gdb-pedaに入ってるっぽいので略
 <br />
 
 因みに許可されていないサーバーでやると最悪法に触れるので厳禁
+
+# TODO
+
+リンクを張っていく
+
+## System Call
+
+* mmap
+* socket系 [LinuxとC/C++によるソケット通信サンプル](http://www.koikikukan.com/archives/2017/10/31-000300.php)
+
+## Writeup
+
+* http://katc.hateblo.jp/entry/2016/10/17/001753 複雑すぎだろ
+
+## Techiniques  
+大体[黒猫](https://raintrees.net/projects/a-painter-and-a-black-cat/wiki/CTF_Pwn#Exploit-Techniques-%E5%91%BD%E4%BB%A4%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B)参照
+
+* Heap系  
+Use After Free  
+Double Free  
+off-by-one error  
+House of XXX  
+
+* Race Condition
