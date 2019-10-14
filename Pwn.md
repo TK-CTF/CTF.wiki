@@ -1,16 +1,13 @@
-どうもこんばんは。あったかい緑茶が飲みたくなる季節になってきましたね。
-
-今回は、僕の担当分野のPwn(Exploit)を紹介したいと思います。
+どうもこんばんは。あと一週間ですね。  
+今回は、僕の担当分野のPwn(Exploit)を紹介したいと思います。　　　
 
 # Pwnとは
-そもそもPwnって何かってとこからいきますね。
-
-Pwnではだいたい主催者側のサーバーにアクセスして、そこにある実行可能ファイルをクラックし、最後にroot権限を奪取してflagを手に入れるということをやってます。
-
-自分はまだ全然問題を解いていないのであんま言い切れないですけど…
+そもそもPwnって何かってとこからいきますね。  
+Pwnではだいたい主催者側のサーバーにアクセスして、そこにある実行可能ファイルをクラックし、最後にroot権限を奪取してflagを手に入れるということをやってます。  
+自分はまだ全然問題を解いていないのであんま言い切れないですけど…  
 
 # 必要となる知識
-必要そうな知識を紹介していきます
+必要そうな知識を紹介していきます  
 
 まず、CTF全般に言えることですがコンピューターがどのように動くか、つまりコンピューターの設計は知っておいた方がいいと思います。
 Rev同様、基本はアセンブラ言語と向き合うことになるので、そこら辺の知識があれば理解がしやすくなるかと。
@@ -19,8 +16,7 @@ Rev同様、基本はアセンブラ言語と向き合うことになるので�
 というかWriteupとか見てるとそこら辺の知識は自明としているので僕が云々言う前に身についてると思います。
 gdb(-peda)とかpwntoolsとかのツールも使えるようになっておきたいところです。
 
-最後に、実行可能ファイルの知識ですね。
-
+最後に、実行可能ファイルの知識ですね。  
 Pwnでメインとなるのは実行可能ファイルをクラックするところなので、
 その詳細な知識は欲しいです。
 詳細、といってもリンカ・ローダまでは追わなくていいです。
@@ -30,11 +26,8 @@ Pwnでメインとなるのは実行可能ファイルをクラックすると�
 あと、secconでは(多分)ELF形式の実行可能ファイルが渡されるので、Windowsの方はあんまりやんなくてもいいです。
 
 # 参考サイト
-え、これ問題解説とか具体的に何やってるかとか書いた方がいいの？
-
+え、これ問題解説とか具体的に何やってるかとか書いた方がいいの？  
 取り敢えず良し悪しは分からないですが僕が今勉強してるサイトを載せときます。
-
-<br />
 
 [ksnctf](http://ksnctf.sweetduet.info/)
 　問題があります。
@@ -54,28 +47,20 @@ Pwnでメインとなるのは実行可能ファイルをクラックすると�
 
 # ELF機構 - 脆弱性とメタとメタのメタ
 
-pwn考えるべきことは**どこを攻撃するか(ELFの脆弱性)**と**どうやって攻撃するか(codeの脆弱性)**と**何を奪取するか**です。
-
-右から左に進めると思います。
-
-取り敢えず、ELFのメジャーな脆弱性とそのメタ、さらにそのメタのメタを紹介します。
-
-<br />
+pwn考えるべきことは**どこを攻撃するか(ELFの脆弱性)**と**どうやって攻撃するか(codeの脆弱性)**と**何を奪取するか**です。  
+右から左に進めると思います。  
+取り敢えず、ELFのメジャーな脆弱性とそのメタ、さらにそのメタのメタを紹介します。  
+全部黒猫(A painter and a black cat)に載ってるので先にそっちを見た方がよいかと。
 
 ## 遅延バインド (lazy binding) - Partial RELRO と Full RELRO
 
-* 共有ライブラリの関数が呼び出された初回に.plt.gotが設定される
-
-* .pltは.plt.gotを参考にしてjumpする
-
+* 共有ライブラリの関数が呼び出された初回に.plt.gotが設定される  
+(.pltは.plt.gotを参考にしてjumpする)
 * そのため.plt.gotを書き換えれば (GOT overwrite) 共有ライブラリの関数が呼ばれる際にフックして任意の関数(system()等)にjumpさせられるのでは？
-
 * 対策：NXbitによってセクションごとに権限付与 & Full RELROによって遅延リンクを止め、.gotを参照することで対策
 .gotはファイル実行時に設定され、すぐさまNXbitで書き込み禁止権限が付与される
-
- * 対策の対策：Full RELRO ではGOT overwriteできない。よってスタックのリターンアドレスを奪う(Return-to-libc)等。
-
-* 参考　[ももいろテクノロジー　RELROとformat string attackによるリターンアドレス書き換え](http://inaz2.hatenablog.com/entry/2014/04/30/173618)
+* 対策の対策：Full RELRO ではGOT overwriteできない。よってスタックのリターンアドレスを奪う(Return-to-libc)等。
+* 参考　[RELROとformat string attackによるリターンアドレス書き換え](http://inaz2.hatenablog.com/entry/2014/04/30/173618)
 
 ## DEP 
 * eipがメモリ領域(heap,stack)に入ったとたんに強制終了させる
@@ -84,7 +69,6 @@ pwn考えるべきことは**どこを攻撃するか(ELFの脆弱性)**と**ど
 * 参考 [DEPの仕組みとその回避手法](https://www.atmarkit.co.jp/ait/articles/1410/15/news004.html)
 
 ## ASLR
-
 * stack,heap,共有ライブラリその他のアドレスがランダムになる(.got書き込み対策)
 * 通常のheapの開始アドレスは、0x0804XXXXとかになるが、ASLRだと0xfXXXXXXXで始まるアドレスになる
 
@@ -94,22 +78,76 @@ pwn考えるべきことは**どこを攻撃するか(ELFの脆弱性)**と**ど
 * GDBで見た時アドレスが小さな値になる(相対アドレスを示しているため)
 
 ## ASCII-armor
-
-* 共有ライブラリのアドレスが0x00を含むようになる。メモリ書き換えの阻止のためらしい
+* 共有ライブラリのアドレスが0x00を含むようになる。  
+syscpy()とかでアドレスをコピーされて共有ライブラリを呼び出されることを防ぐため
 
 ## SSP
 
-* canaryでスタックバッファオーバーフローを防ぐ
-* 関数呼び出し時にcanaryがpushされる。
-* __stack_chk_fail　とかいう関数がcanaryチェックとして呼び出される。
+* canaryでスタックバッファオーバーフローを防ぐ  
+ 関数呼び出し時にcanaryがpushされる。  
+ __stack_chk_fail　とかいう関数がcanaryチェックとして呼び出される。
+
 * 対策の対策：いろいろある
 * 参考：[Improper Null Terminationを利用したSSP回避](http://inaz2.hatenablog.com/entry/2014/06/16/001809)
 
 ## 確認方法
 
 * chesec.shでセキュリティ機構は確認できるらしい
+* gdb-pedaのchecksecコマンドでも代用可
 
-# 攻撃手法
+# 攻撃手法&脆弱性
+
+## shellcodeの実行
+
+最も基本的な攻撃手法。/bin/shをexecveさせるshellcodeを実行させれば勝ち＝rootを奪える(elfにsuid bitがあればだけど)。
+
+[Linux x86用のシェルコードを書いてみる](http://inaz2.hatenablog.com/entry/2014/03/13/013056)
+
+[`(*(void (*)()) shellcode)()`とは](https://gist.github.com/miyagaw61/54991c90365b821a9d8592833963360d)　`(*(void (*)()) shellcode()` が何するか分かる？
+
+[x64でスタックバッファオーバーフローをやってみる](http://inaz2.hatenablog.com/entry/2014/07/04/001851)
+
+ヒント：shellcodeはバイト列
+
+* x86用shellcode
+
+```assembler
+_start:
+        /* push 0 */
+        xor edx, edx
+        push edx
+        push 0x68732f2f
+        push 0x6e69622f
+        mov ebx, esp
+        push edx
+        push ebx
+        mov ecx, esp
+        /* mov eax, 11 */
+        lea eax, [edx+11]
+        int 0x80
+```
+
+`\x31\xd2\x52\x68\x2f\x2f\x73\x68\x68\x2f\x62\x69\x6e\x89\xe3\x52\x53\x89\xe1\x8d\x42\x0b\xcd\x80`
+
+レジスタを設定して、syscall(execve)を呼び出す、ってことをやってます。
+
+* x86_64用
+
+```assembler
+_start:
+        xor rdx, rdx
+        push rdx
+        mov rax, 0x68732f2f6e69622f
+        push rax
+        mov rdi, rsp
+        push rdx
+        push rdi
+        mov rsi, rsp
+        lea rax, [rdx+59]
+        syscall
+```
+
+`\x48\x31\xd2\x52\x48\xb8\x2f\x62\x69\x6e\x2f\x2f\x73\x68\x50\x48\x89\xe7\x52\x57\x48\x89\xe6\x48\x8d\x42\x3b\x0f\x05`
 
 ## バッファオーバーフロー(BOF)
 
@@ -122,7 +160,7 @@ scanf()等でバッファサイズ以上の文字列を入力し、スタック�
 * Heap-based BOF
 
 参考：[ヒープオーバーフローによるGOT overwriteをやってみる](http://inaz2.hatenablog.com/entry/2014/05/14/011448)
-参考：[英語できついけど頑張って](https://yannayl.github.io/glibc_malloc_for_exploiters/)
+参考：[GLIBC MALLOC FOR EXPLOITERS](https://yannayl.github.io/glibc_malloc_for_exploiters/)　英語できついけど頑張って
 
 ## Heap系脆弱性
 * use-after-free
@@ -130,10 +168,12 @@ scanf()等でバッファサイズ以上の文字列を入力し、スタック�
 
 
 ## ROP
-* プログラム中に（偶然）存在する、自分が実行したい短いマシン語を見つけて、制御を移す手法
+* プログラム中に（偶然）存在する、自分が実行したい短いマシン語を見つけて、制御を移す手法。  
+要はコード断片をかき集めて、いい感じにレジスタとか調整してsyscall呼び出そうねってやつ。
 
 ## Format String Bug (FSB)
-* printf(buf)とかがやばいって話
+* printf(buf)とかがやばいって話  
+`%3c%2$n`の意味が分かれば
 * 参考：[Format String Exploitを試してみる](https://ptr-yudai.hatenablog.com/entry/2018/10/06/234120)
 
 # 自分用メモ・コマンド集
@@ -196,7 +236,11 @@ pltの参照先 `-x .plt.got` アドレステーブル
 
 ## objdump - ダンプする
 
-基本 `objdump -M intel a.out`
+基本 `objdump -M intel -d a.out | sed -n '/<main>:/,/^$/p`
+
+解説：intel記法でa.outをdisassenbleする。パイプにつないでるのはsedコマンド。-n '~p'はセットで、"マッチする行のみを出力"という意味
+
+　　　"<main>:"から始まり"^$"で終わる範囲までがマッチする(ここで、"^$"は正規表現で、空行との完全一致という意味)
 
 plt表示 `-d -j .plt` 動的リンクされた関数のラッパー
 機械語表示 `-d -j .text` -dはdisasの略
@@ -218,9 +262,13 @@ plt表示 `-d -j .plt` 動的リンクされた関数のラッパー
 
 gdb-pedaに入ってるっぽいので略
 
-## strace/ltrace - 
+## strace/ltrace - syscall/libトレーサ
+
+ググって
 
 ## socat 
+
+ググって
 
 ## mmap
 
