@@ -1,30 +1,46 @@
 ## Tool
 - OWASP ZAP
-## Summary
-サイト->サーバー/HTTPリクエスト  
-サーバー->サイト/HTTPレスポンス  
+## HTTPリクエスト
+サイトからサーバーへ送られるデータで
+- リクエストライン
+- ヘッダ
+- 空行
+- ボディ
+がこの順に含まれる
 ### リクエストライン
 `GET /31/31-001.php HTTP/1.1`
 - メソッド `GET`
 - URL(URI) `/31/31-001.php`
 - プロトコルバージョン `HTTP/1.1`
+
+以下のメソッドはよく使われる
+- GET
+- POST
+- HEAD
+- (TRACE)
+## HTTPレスポンス
+サーバーからサイトへ送られるデータで
+- レスポンスライン
+- ヘッダ
+- 空行
+- ボディ
+がこの順に含まれる
 ### レスポンスライン
 `HTTP/1.1 200 OK`
 - プロトコルバージョン `HTTP/1.1`
 - ステータスコード `200`
 - テキストフレーズ `OK`
 
-以下の[ステータスコード]()はよく使われる
+以下の[ステータスコード](https://github.com/TK-CTF/CTF/wiki/HTTP%E9%80%9A%E4%BF%A1%E3%81%A8Cookie#%E3%82%B9%E3%83%86%E3%83%BC%E3%82%BF%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89%E4%B8%80%E8%A6%A7)はよく使われる
 - 200 OK
 - 301 Moved Permanently
 - 302 Found
 - 404 Not Found
 - 500 Internal Server Error
-## HTTPリクエスト
-- GET
-- POST
-- HEAD
-- (TRACE)
+## hiddenパラメータ
+## Cookie
+SessionIDや一時データをブラウザ側が保存する機能
+認証したタイミングでSessionIDを変更することでID固定化攻撃を対策できる
 ## ステータスコード一覧
 | **1xx** | **Informational** | **2xx** | **Success** | **3xx** | **Redirection** |
 |:-:|:-:|:-:|:-:|:-:|:-:|
