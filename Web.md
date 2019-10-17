@@ -1,4 +1,4 @@
-## Index
+## Introduction
 ### CTFでよく出題される脆弱性
 1. [SQL Injection](https://github.com/TK-CTF/CTF/wiki/Web#sql-injection)
 2. [Remote Code Execution(RCE)](https://github.com/TK-CTF/CTF/wiki/Web#remote-code-executionrce)
@@ -20,9 +20,7 @@
 5~8 \-については要確認
 ### その他の脆弱性
 - [Cross-Site Request Forgery(CSRF)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-request-forgerycsrf)
-## PHP
-`/test.php?a=test`
-## Tool
+### Tool
 - Python 3.7.4
 - Node.js 10.16.3
 - curl(?)
@@ -34,7 +32,7 @@
 2. encodingを変換
 3. 入力値検証(regexp, range)
 4. 適切なescape
-## Injection系
+### Injection系
 データの終端を示す記号を混入させる手法
 
 | 名前 | インターフェース | 手法 | データの終端 |
@@ -244,6 +242,7 @@ XMLHttpRequestを用いて異なるオリジンに相手側の許可なしに送
 - ファイル名を英数字に限定する
 ## URL上でOSコマンドを実行できる脆弱性
 ### PHP
+`/test.php?a=test`において`a=testがクエリー文字列`
 `/test.cgi?hoge+-piyo`というURLと  
 `php test.cgi hoge -piyo`は等価
 ### Perl
