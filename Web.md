@@ -23,10 +23,17 @@
 ## PHP
 `/test.php?a=test`
 ## Tool
+- Python 3.7.4
 - Node.js 10.16.3
 - curl(?)
 - Hashpump(?)
 - F12(?)
+- Wireshark(?)
+## 入力
+1. encodingを検証
+2. encodingを変換
+3. 入力値検証(regexp, range)
+4. 適切なescape
 ## 受動的攻撃
 ### Same Origin Policy
 クライアントスクリプトからまたがったアクセスを以下の条件を満たす場合に制限する
