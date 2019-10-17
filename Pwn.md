@@ -69,17 +69,19 @@ pwn考えるべきことは**どこを攻撃するか(ELFの脆弱性)**と**ど
 * 参考 [DEPの仕組みとその回避手法](https://www.atmarkit.co.jp/ait/articles/1410/15/news004.html)
 
 ## ASLR
-* stack,heap,共有ライブラリその他のアドレスがランダムになる(.got書き込み対策)
+* stack,heap,共有ライブラリその他のアドレスがランダムになる
 * 通常のheapの開始アドレスは、0x0804XXXXとかになるが、ASLRだと0xfXXXXXXXで始まるアドレスになる
+* そこまで辛くない
 
 
 ## PIE
 * 実行可能ファイルそのもののベースアドレスがランダムになる
 * GDBで見た時アドレスが小さな値になる(相対アドレスを示しているため)
+* つらい(つらい)
 
 ## ASCII-armor
 * 共有ライブラリのアドレスが0x00を含むようになる。  
-syscpy()とかでアドレスをコピーされて共有ライブラリを呼び出されることを防ぐため
+strcpy()とかでアドレスをコピーされて共有ライブラリを呼び出されることを防ぐため
 
 ## SSP
 
@@ -155,17 +157,43 @@ scanf()等でバッファサイズ以上の文字列を入力し、スタック�
 
 * Heap-based BOF
 
+> プログラムの実行時にデータが置かれる場所にはスタックとヒープがあり、スタックと同様ヒープについてもバッファオーバーフローが起こりうる。   
+
+> 上から、*(buf1->buf)の書き込みがオーバーフローすると、buf2->bufに入っているポインタの上書きが可能であることがわかる。 そしてbuf2->bufが書き換えられたとき、2回目のstrcpy関数が呼び出される際に上書きされたポインタが指す領域にデータが書き込まれることになる。 すなわち、任意のメモリアドレスの値が書き換え可能になる。 このような状態は、Write-what-where Conditionと呼ばれる。
+
 参考：[ヒープオーバーフローによるGOT overwriteをやってみる](http://inaz2.hatenablog.com/entry/2014/05/14/011448)
 参考：[GLIBC MALLOC FOR EXPLOITERS](https://yannayl.github.io/glibc_malloc_for_exploiters/)　英語できついけど頑張って
 
 ## Heap系脆弱性
 * use-after-free
-参考*TODO：[use-after-freeによるGOT overwriteをやってみる](http://inaz2.hatenablog.com/entry/2014/06/18/215452)
 
+Heapの最適化アルゴリズムとCodeの脆弱性を悪用する。
+
+> このコードでは、free_box関数内で解放されたbox->bufが、strncpy関数により再度参照されている。 また、その間にサイズを自由に指定可能なnewbufが新たに確保され、任意のデータを書き込めるようになっている。
+
+> この攻撃を行うには、適当なタイミングで任意のサイズのバッファを新たに確保できる必要がある。 このような状況は、Webブラウザなどスクリプトエンジンを介してある程度自由にメモリの確保が行える場合において成立する。
+
+参考：[use-after-freeによるGOT overwriteをやってみる](http://inaz2.hatenablog.com/entry/2014/06/18/215452)
+
+## ret2系
+
+* ret2esp 
+　> スタック中にjmp espや、call espに復帰するようなアセンブラコードを仕込む。  
+　文字数制限とかは回避できる。  
+  上のコードの直後にshellcodeを仕込む。  
+　DEPで終わりでーす。
+
+* ret2plt  
+　return addressをpltの任意の関数に書き換える。
+  printf(*char)とかにやればbufferを出せる。
 
 ## ROP
 * プログラム中に（偶然）存在する、自分が実行したい短いマシン語を見つけて、制御を移す手法。  
-要はコード断片をかき集めて、いい感じにレジスタとか調整してsyscall呼び出そうねってやつ。
+要はコード断片をかき集めて、いい感じにレジスタとか調整してsyscall呼び出そうねってやつ。  
+PIEで死ぬ。
+
+[Reversingとかpwnとかを解くときのメモ(かきかけ)](http://satos.hatenablog.jp/entry/2016/12/02/192417) ここのROPのコーナーは分かりやすい  
+[Return-oriented programming以後](https://ntddk.github.io/2014/09/11/after-rop/) *TODO ROP Techniqueの索引にもなると思います
 
 ## Format String Bug (FSB)
 * printf(buf)とかがやばいって話  
@@ -173,6 +201,24 @@ scanf()等でバッファサイズ以上の文字列を入力し、スタック�
 * 参考：[Format String Exploitを試してみる](https://ptr-yudai.hatenablog.com/entry/2018/10/06/234120)
 
 # 自分用メモ・コマンド集
+
+## 知っていれば得する！知識編
+
+* system系  
+**x86の場合**  
+int 0x80 (cd80)で呼ぶ。システムコール番号はeax。引数はebx,ecx,edx,esi ...  
+**x64の場合**  
+syscall ()で呼ぶ。システムコール番号はrax。引数はrdi,rsi,rdx,r10 ...  
+
+* 文字入出力  
+`scanf`	  水平タブ(0x9),改行(0xa),垂直タブ(0xb),改ページ(0xc),キャリッジリターン(0xd),スペース(0x20)  
+`gets`	  0xa  
+`read`	  なし  
+`printf`  0x0  
+`puts`	  0x0  
+`write`	  なし  
+`strcpy`  0x0  
+
 ## ssh - サーバーへの接続
 ログイン `$ssh user@host (-p portnumber)`
 
@@ -296,8 +342,9 @@ Writeup見ながら覚える
 ## Writeup
 
 * http://katc.hateblo.jp/entry/2016/10/17/001753 複雑すぎだろ
+* https://qiita.com/nicklegr/items/51cbc4ff59d245646988#classic-pwn-pwn 
 
-## Techiniques  
+## Techniques  
 大体[黒猫](https://raintrees.net/projects/a-painter-and-a-black-cat/wiki/CTF_Pwn#Exploit-Techniques-%E5%91%BD%E4%BB%A4%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B)参照
 
 * Heap系  
