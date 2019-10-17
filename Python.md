@@ -22,3 +22,6 @@ else:
 - 述語記号 `== != > >= < <=`
 - 論理記号 `and or not`
 - 入力 `input("push any key...")`
+- リスト `list = ["Hello", "My", "Birthday", "Is", 10, "/", 17]`
+  - 参照 `list[0]`
+  - 追加 `list.append(2019)`
