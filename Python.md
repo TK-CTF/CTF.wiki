@@ -1,0 +1,24 @@
+## Python
+- version Python 3.7
+### Module
+- requests
+- string
+### Grammar
+- 文字列 `'Single'` `"Double"`
+- 出力 `print('Hello World')`
+- 四則演算 `+ - * / %`
+- 文字列の連結 `"Py" + "thon"`
+- 型変換 `str(50)` `int("100")`
+- 条件式  
+```
+if 0 == 0:
+  print("always true")
+elif 0 > 1:
+  print("always false")
+else:
+  print("unknown")
+```
+- 真偽値 真 `True` 偽 `False`
+- 述語記号 `== != > >= < <=`
+- 論理記号 `and or not`
+- 入力 `input("push any key...")`
