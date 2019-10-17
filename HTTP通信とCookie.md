@@ -41,6 +41,36 @@
 ## Cookie
 SessionIDや一時データをブラウザ側が保存する機能
 認証したタイミングでSessionIDを変更することでID固定化攻撃を対策できる
+## 受動的攻撃
+### Same Origin Policy
+クライアントスクリプトからまたがったアクセスを以下の条件を満たす場合に制限する
+- URLのホスト(FQDN:Fully Qualified Domain Name)が一致している
+- スキーム(プロトコル)が一致している  
+- ポート番号が一致している  
+
+以下のものではまたがったアクセスを許可されている
+- frame/iframe要素
+- img要素
+- **script要素(JSONP)**
+- CSS(InternetExplorer)
+- **form要素のaction属性**
+### Cross-Origin Resource Sharing(CORS)
+XMLHttpRequestを用いて異なるオリジンに相手側の許可なしに送るHTTPリクエストに以下の条件を課す
+- メソッドはGET/HEAD/POSTのいずれか
+- XMLHttpRequestオブジェクトのsetRequestHeaderメソッドで設定するリクエストヘッダは以下のいずれか
+  - Accept
+  - Accept-Language
+  - Content-Language
+  - Content-Type
+- Content-Typeヘッダは以下のいずれか
+  - `application/x-www-form-urlencoded`
+  - `multipart/form-data`
+  - `text/plain`
+
+条件を満たさない場合、(相手側の許可を得て)プリフライトリクエストを送る必要がある  
+認証情報を含むリクエストの場合、さらに以下の条件を課す  
+- XMLHttpRequestオブジェクトのwithCredentialsプロパティがtrue
+- レスポンスヘッダとしてAcess-Control-Arrow-Credentials:trueを返す
 ## ステータスコード一覧
 | **1xx** | **Informational** | **2xx** | **Success** | **3xx** | **Redirection** |
 |:-:|:-:|:-:|:-:|:-:|:-:|
