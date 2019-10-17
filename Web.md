@@ -4,7 +4,7 @@
 2. [Remote Code Execution(RCE)](https://github.com/TK-CTF/CTF/wiki/Web#remote-code-executionrce)
 3. [Cross-Site Scripting(XSS)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-scriptingxss)
 4. [OS Command Injection](https://github.com/TK-CTF/CTF/wiki/Web#os-command-injection)
-5. [Server-Side Request Forgery](https://github.com/TK-CTF/CTF/wiki/Web#server-side-request-forgery)
+5. [Server-Side Request Forgery(SSRF)](https://github.com/TK-CTF/CTF/wiki/Web#server-side-request-forgery)
 6. [Local/Remote File Inclusion](https://github.com/TK-CTF/CTF/wiki/Web#localremote-file-inclusion)
 7. [Insecure Deserialization](https://github.com/TK-CTF/CTF/wiki/Web#insecure-deserialization)
 8. [Server-Side Template Injection]()
@@ -14,7 +14,7 @@
 - [XML External Entity(XXE)](https://github.com/TK-CTF/CTF/wiki/Web#xml-external-entityxxe)
 - [Directory Brute-Force Attack]()
 - [CSS Injection]()
-- [Hash length extension attack]()
+- [Hash length extension Attack]()
 - [LDAP Injection]()
 
 5~8 \-については要確認
