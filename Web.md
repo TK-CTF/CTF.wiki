@@ -27,11 +27,6 @@
 - Hashpump(?)
 - F12(?)
 - Wireshark(?)
-## 入力
-1. encodingを検証
-2. encodingを変換
-3. 入力値検証(regexp, range)
-4. 適切なescape
 ### Injection系
 データの終端を示す記号を混入させる手法
 
@@ -41,6 +36,11 @@
 | HTTP Header Injection | HTTP | HTTPレスポンスヘッダの注入 | 改行 |
 | SQL Injection | SQL | SQL文の注入 | `'` など |
 | OS Command Injection | Shell |コマンドの注入 | `;` `&` など |
+## 入力
+1. encodingを検証
+2. encodingを変換
+3. 入力値検証(regexp, range)
+4. 適切なescape
 ## 受動的攻撃
 ### Same Origin Policy
 クライアントスクリプトからまたがったアクセスを以下の条件を満たす場合に制限する
