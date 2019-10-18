@@ -19,7 +19,7 @@ $ 2. [ssh - サーバーへの接続](#ssh---サーバーへの接続)
 $ 3. [gdb - デバッガ](#gdb---デバッガ)  
 $ 4. [readelf - elfの表層解析](#readelf---elfの表層解析)  
 $ 5. [objdump - ダンプする](#objdump---ダンプする)  
-$ 6. [rp++](#rp++)  
+$ 6. [rp++](#rp)  
 $ 7. [Pwntoolsチートシート](https://qiita.com/8ayac/items/12a3523394080e56ad5a)
 
 
