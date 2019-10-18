@@ -36,11 +36,6 @@
 | HTTP Header Injection | HTTP | HTTPレスポンスヘッダの注入 | 改行 |
 | SQL Injection | SQL | SQL文の注入 | `'` など |
 | OS Command Injection | Shell |コマンドの注入 | `;` `&` など |
-## 入力
-1. encodingを検証
-2. encodingを変換
-3. 入力値検証(regexp, range)
-4. 適切なescape
 ## Cross-Site Scripting(XSS)
 ### テクニック
 - 属性値(URL)のJavaScriptスキーム
