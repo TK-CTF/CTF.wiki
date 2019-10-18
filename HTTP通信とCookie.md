@@ -71,6 +71,15 @@ XMLHttpRequestを用いて異なるオリジンに相手側の許可なしに送
 認証情報を含むリクエストの場合、さらに以下の条件を課す  
 - XMLHttpRequestオブジェクトのwithCredentialsプロパティがtrue
 - レスポンスヘッダとしてAcess-Control-Arrow-Credentials:trueを返す
+## 入力処理
+1. encodingを検証
+2. encodingを変換
+3. 入力値検証(regexp, range)
+### a
+### Null Byte Injection
+文字列の終端を示す`\00`を混入させる手法  
+以下はバイナリセーフでない関数
+- a
 ## ステータスコード一覧
 | **1xx** | **Informational** | **2xx** | **Success** | **3xx** | **Redirection** |
 |:-:|:-:|:-:|:-:|:-:|:-:|
