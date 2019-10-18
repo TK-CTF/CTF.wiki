@@ -1,6 +1,28 @@
 どうもこんばんは。あと一週間ですね。  
 今回は、僕の担当分野のPwn(Exploit)を紹介したいと思います。　　　
 
+# Contents
+1. [Pwnとは](Pwnとは)
+2. [必要となる知識](必要となる知識)
+3. [参考サイト](参考サイト)
+4. [ELF機構 - 脆弱性とメタとメタのメタ](ELF機構-脆弱性とメタとメタのメタ)
+5. [攻撃手法&脆弱性](攻撃手法&脆弱性)  
+$ 1. [shellcodeの実行](shellcodeの実行)  
+$ 2. [バッファオーバーフロー(BOF)](バッファオーバーフロー(BOF))  
+$ 3. [Heap系脆弱性](Heap系脆弱性)  
+$ 4. [ret2系](ret2系)  
+$ 5. [ROP](ROP)  
+$ 6. [Format String Bug (FSB)](FormatStringBug(FSB))
+6.  [自分用メモ・コマンド集](自分用メモ・コマンド集)  
+$ 1. [知っていれば得する！知識編](知っていれば得する！知識編)  
+$ 2. [ssh - サーバーへの接続](ssh-サーバーへの接続)  
+$ 3. [gdb - デバッガ](gdb-デバッガ)  
+$ 4. [readelf - elfの表層解析](readelf-elfの表層解析)  
+$ 5. [objdump - ダンプする](objdump-ダンプする)  
+$ 6. [rp++](rp++)  
+$ 7. [Pwntoolsチートシート](https://qiita.com/8ayac/items/12a3523394080e56ad5a)
+
+
 # Pwnとは
 そもそもPwnって何かってとこからいきますね。  
 Pwnではだいたい主催者側のサーバーにアクセスして、そこにある実行可能ファイルをクラックし、最後にroot権限を奪取してflagを手に入れるということをやってます。  
@@ -191,7 +213,10 @@ Heapの最適化アルゴリズムとCodeの脆弱性を悪用する。
 * プログラム中に（偶然）存在する、自分が実行したい短いマシン語を見つけて、制御を移す手法。  
 要はコード断片をかき集めて、いい感じにレジスタとか調整してsyscall呼び出そうねってやつ。  
 PIEで死ぬ。
-
+* Stager  
+攻撃に使える領域のサイズが制限されている場合，readなどの関数を用いて再度メモリに書き込む方法をstagerと呼ぶ．
+* Stack Pivot  
+スタックのサイズ上，リターンアドレスの下にROP chainを構築できないような場合，xchg esp,eaxなどのgadgetを用いてスタックのアドレスを移動させる方法をstack pivotと呼ぶ．  
 [Reversingとかpwnとかを解くときのメモ(かきかけ)](http://satos.hatenablog.jp/entry/2016/12/02/192417) ここのROPのコーナーは分かりやすい  
 [Return-oriented programming以後](https://ntddk.github.io/2014/09/11/after-rop/) *TODO ROP Techniqueの索引にもなると思います
 
@@ -297,8 +322,30 @@ plt表示 `-d -j .plt` 動的リンクされた関数のラッパー
 参考？　[radare2 覚書](https://takuzoo3868.hatenablog.com/entry/radare2_love)
 
 ## rp++
+[github - 0vercl0k/rp](https://github.com/0vercl0k/rp)
 
-[要勉強 - ROP stager + read/writeによるASLR+DEP回避](ROP stager + read/writeによるASLR+DEP回避)
+USAGE:
+```
+ ./rp++ [-hv] [-f <binary path>] [-i <1,2,3>] [-r <positive int>] [--raw=<archi>]
+ [--atsyntax] [--unique] [--search-hexa=<\x90A\x90>] [--search-int=<int in hex>]
+```
+
+OPTIONS:
+```
+  -f, --file=<binary path>  give binary path
+  -i, --info=<1,2,3>        display information about the binary header
+  -r, --rop=<positive int>  find useful gadget for your future exploits, arg is the gadget maximum size in instructions
+  --raw=<archi>             find gadgets in a raw file, 'archi' must be in the following list: x86, x64
+  --atsyntax                enable the at&t syntax
+  --unique                  display only unique gadget
+  --search-hexa=<\x90A\x90> try to find hex values
+  --search-int=<int in hex> try to find a pointer on a specific integer value
+  -h, --help                print this help and exit
+  -v, --version             print version information and exit
+```
+
+EXAMPLES:  
+`$ ./rp-lin-x86 --file=a.out --rop=3 --unique > gadgets.txt`
 
 ## checksec.sh
 
@@ -343,6 +390,7 @@ Writeup見ながら覚える
 
 * http://katc.hateblo.jp/entry/2016/10/17/001753 複雑すぎだろ
 * https://qiita.com/nicklegr/items/51cbc4ff59d245646988#classic-pwn-pwn 
+* [Exploit系複合テクニックのメモ](http://inaz2.hatenablog.com/entry/2016/12/17/180655)
 
 ## Techniques  
 大体[黒猫](https://raintrees.net/projects/a-painter-and-a-black-cat/wiki/CTF_Pwn#Exploit-Techniques-%E5%91%BD%E4%BB%A4%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B)参照
