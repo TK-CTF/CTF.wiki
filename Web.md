@@ -5,7 +5,7 @@
 - curl(?)
 - Hashpump(?)
 - F12(?)
-- Wireshark(?)
+- Wireshark 3.0.5
 ### CTFでよく出題される脆弱性
 1. [SQL Injection](https://github.com/TK-CTF/CTF/wiki/Web#sql-injection)
 2. [Remote Code Execution(RCE)](https://github.com/TK-CTF/CTF/wiki/Web#remote-code-executionrce)
@@ -26,28 +26,29 @@
 
 5~8 \-については要確認
 ### 入力の種類とそれにまつわる脆弱性
+- HTMLソースコード{F12}
 - HTTPリクエスト{Python}
+- データアップロード[DoS][[Remote Code Execution(RCE)](https://github.com/TK-CTF/CTF/wiki/Web#remote-code-executionrce)]
 - URL
   - ファイル名
   - クエリ文字列
-- HTMLソース{F12}
 - Cookie{F12}
 - テキストエリア
   - パスワード
   - URL
 - ボタン
-- ファイルアップロード
+### 出力の種類とそれにまつわる脆弱性
+- HTMLソースコード{F12}
+- HTTPレスポンス{Python}
+- データダウンロード[[Cross-Site Scripting(XSS)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-scriptingxss)]
+- 画面[[Cross-Site Scripting(XSS)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-scriptingxss)]
+- エラー
+  - alert[[Cross-Site Scripting(XSS)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-scriptingxss)]
 ### 外部とのやりとりの種類とそれにまつわる脆弱性
 - Remote Data Base(RDB)[[SQL Injection](https://github.com/TK-CTF/CTF/wiki/Web#sql-injection)]
 - Shell[[OS Command Injection](https://github.com/TK-CTF/CTF/wiki/Web#os-command-injection)]
 - メール[Mail Header Injection]
 - ファイル[[Directory Traversal](https://github.com/TK-CTF/CTF/wiki/Web#directory-traversal)]
-### 出力の種類とそれにまつわる脆弱性
-- 画面[[Cross-Site Scripting(XSS)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-scriptingxss)]
-- エラー
-  - alert[[Cross-Site Scripting(XSS)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-scriptingxss)]
-- HTTPレスポンス{Python}
-- ファイルダウンロード
 ### 重要な処理にまつわる脆弱性
 - [Cross-Site Request Forgery(CSRF)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-request-forgerycsrf)
 ### Injection系
