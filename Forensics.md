@@ -31,6 +31,11 @@ zipのパスワードはブルートフォースアタックで破れると聞�
 central directoryが残っていれば，そこら辺のソフトで修復できる，  
 central directoryが壊れていたら，わからない．バイナリを読むしかないのか？
 
+# AVI
+Windowsの，動画や音楽を一つにまとめるフォーマット．実はWAVEも似たようなもの．  
+http://eternalwindows.jp/winmm/mminput/mminput04.html  
+http://eternalwindows.jp/winmm/mminput/mminput04.html
+
 # Links
 https://qiita.com/knqyf263/items/6ebf06e27be7c48aab2e  
 https://digitaltravesia.jp/usamimihurricane/webhelp/_RESOURCE/MenuItem/another/anotherAboutSteganography.html  
