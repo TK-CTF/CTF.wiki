@@ -20,6 +20,17 @@ Wiresharkを使いましょう．これは基本です．
 あと，Rubyとかで自分でパケット通信を書いた方が早いこともあるみたいです．そんなスキルないよT_T  
 cURLを使って通信するやつもできるかもしれん
 
+# Memory Dump
+## volatility
+メモリダンプを読む
+
+# Zip
+## zipにパスワードがかかっている
+zipのパスワードはブルートフォースアタックで破れると聞いている
+## zipが壊れている
+central directoryが残っていれば，そこら辺のソフトで修復できる，  
+central directoryが壊れていたら，わからない．バイナリを読むしかないのか？
+
 # Links
 https://qiita.com/knqyf263/items/6ebf06e27be7c48aab2e  
 https://digitaltravesia.jp/usamimihurricane/webhelp/_RESOURCE/MenuItem/another/anotherAboutSteganography.html  
