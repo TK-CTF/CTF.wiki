@@ -249,6 +249,8 @@ syscall ()で呼ぶ。システムコール番号はrax。引数はrdi,rsi,rdx,r
 
 ダウンロード `$scp user@host:/host/path /local/path`
 
+nc
+
 ## gdb - デバッガ
 大体ももテクからの引用
 
@@ -355,7 +357,7 @@ gdb-pedaに入ってるっぽいので略
 
 ググって
 
-## socat - 再現してくれる
+## socat
 
 要：[socat+gdb(+peda)でexploitのデバッグを行う方法](http://ymduu.hatenablog.com/entry/2016/08/15/010029)  
 pwntoolsも使ってる
@@ -364,7 +366,7 @@ pwntoolsも使ってる
 
 Writeup見ながら覚える
 
-## nasm - script作ってくれるらしい
+## nasm 
 
 ## metasploit - ペネトレーションツール
 
@@ -402,3 +404,11 @@ off-by-one error
 House of XXX  
 
 * Race Condition
+
+## Python
+
+struct pack
+
+pwntools 
+
+ROP Gadgets
