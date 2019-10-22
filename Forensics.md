@@ -1,4 +1,4 @@
-PwnのWikiがかっこよかったので真似した．
+PwnのWikiがかっこよかったので真似した．  
 以下にいろいろ書いたが，筆者がまだ初心者なので，随時修正する．
 # Contents
 1. [こころがまえ](#こころがまえ)
@@ -6,7 +6,7 @@ PwnのWikiがかっこよかったので真似した．
 3. [ドライブイメージ](#ドライブイメージ)
 4. [Wordファイル](#Wordファイル)
 5. [Network](#Network)
-6. [Memory Dump](#Memory&nbsp;Dump)
+6. [MemoryDump](#MemoryDump)
 7. [Zip](#Zip)
 8. [AVI](#AVI)
 9. [Tools](#Tools)
@@ -46,7 +46,7 @@ Wiresharkを使いましょう．これは基本です．
 cURLを使って通信するやつもできるかもしれん  
 webの人との境界があいまいなので，話し合おう．
 
-# Memory Dump
+# MemoryDump
 ## volatility
 メモリダンプを読む
 
