@@ -10,6 +10,8 @@
 * **[[Pwn]]**
   * [[Vulnerability]]
   * [[Information leak]]
+  * [[IP control \ Overwrite]]
+  * [[shellcode \ system() Execution]]
 </br>
 
 * **[[Web]]**
