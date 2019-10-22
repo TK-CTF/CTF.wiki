@@ -72,62 +72,12 @@ Pwnでメインとなるのは実行可能ファイルをクラックすると�
 
 実際にどのようにExploitしていけばいいか解説します。  
 基本的にroot強奪までは以下の流れだと思います。
-* [脆弱性(Vulnerability)の発見](https://github.com/TK-CTF/CTF/wiki/Vulnerability)  
-* [Information leak](https://github.com/TK-CTF/CTF/wiki/Information-leak)
-* [IP control \ Overwrite](https://github.com/TK-CTF/CTF/wiki/IP-control-%5C-Overwrite)
-* [shellcode \ system() の実行](https://github.com/TK-CTF/CTF/wiki/shellcode-%5C-system()-Execution)
-
-# ELF機構 - 脆弱性とメタとメタのメタ
-
-pwn考えるべきことは**どこを攻撃するか(ELFの脆弱性)**と**どうやって攻撃するか(codeの脆弱性)**と**何を奪取するか**です。  
-右から左に進めると思います。  
-取り敢えず、ELFのメジャーな脆弱性とそのメタ、さらにそのメタのメタを紹介します。  
-全部黒猫(A painter and a black cat)に載ってるので先にそっちを見た方がよいかと。
-
-## 遅延バインド (lazy binding) - Partial RELRO と Full RELRO
-
-* 共有ライブラリの関数が呼び出された初回に.plt.gotが設定される  
-(.pltは.plt.gotを参考にしてjumpする)
-* そのため.plt.gotを書き換えれば (GOT overwrite) 共有ライブラリの関数が呼ばれる際にフックして任意の関数(system()等)にjumpさせられるのでは？
-* 対策：NXbitによってセクションごとに権限付与 & Full RELROによって遅延リンクを止め、.gotを参照することで対策
-.gotはファイル実行時に設定され、すぐさまNXbitで書き込み禁止権限が付与される
-* 対策の対策：Full RELRO ではGOT overwriteできない。よってスタックのリターンアドレスを奪う(Return-to-libc)等。
-* 参考　[RELROとformat string attackによるリターンアドレス書き換え](http://inaz2.hatenablog.com/entry/2014/04/30/173618)
-
-## DEP 
-* eipがメモリ領域(heap,stack)に入ったとたんに強制終了させる
-* BOF対策：shellcode実行を阻止させる
-* 対策の対策：Return-to-libc, ROP
-* 参考 [DEPの仕組みとその回避手法](https://www.atmarkit.co.jp/ait/articles/1410/15/news004.html)
-
-## ASLR
-* stack,heap,共有ライブラリその他のアドレスがランダムになる
-* 通常のheapの開始アドレスは、0x0804XXXXとかになるが、ASLRだと0xfXXXXXXXで始まるアドレスになる
-* そこまで辛くない
+## [脆弱性(Vulnerability)の発見](https://github.com/TK-CTF/CTF/wiki/Vulnerability)  
+## [Information leak](https://github.com/TK-CTF/CTF/wiki/Information-leak)
+## [IP control \ Overwrite](https://github.com/TK-CTF/CTF/wiki/IP-control-%5C-Overwrite)
+## [shellcode \ system() の実行](https://github.com/TK-CTF/CTF/wiki/shellcode-%5C-system()-Execution)
 
 
-## PIE
-* 実行可能ファイルそのもののベースアドレスがランダムになる
-* GDBで見た時アドレスが小さな値になる(相対アドレスを示しているため)
-* つらい(つらい)
-
-## ASCII-armor
-* 共有ライブラリのアドレスが0x00を含むようになる。  
-strcpy()とかでアドレスをコピーされて共有ライブラリを呼び出されることを防ぐため
-
-## SSP
-
-* canaryでスタックバッファオーバーフローを防ぐ  
- 関数呼び出し時にcanaryがpushされる。  
- __stack_chk_fail　とかいう関数がcanaryチェックとして呼び出される。
-
-* 対策の対策：いろいろある
-* 参考：[Improper Null Terminationを利用したSSP回避](http://inaz2.hatenablog.com/entry/2014/06/16/001809)
-
-## 確認方法
-
-* chesec.shでセキュリティ機構は確認できるらしい
-* gdb-pedaのchecksecコマンドでも代用可
 
 # 攻撃手法&脆弱性
 
