@@ -1,5 +1,6 @@
-どうもこんばんは。あと一週間ですね。  
-今回は、僕の担当分野のPwn(Exploit)を紹介したいと思います。　　　
+どうもこんばんは。SECCON終わりましたね、お疲れさまでした。  
+今回は、僕の担当分野のPwn(Exploit)を紹介したいと思います。  
+TODO:体系的にまとめる
 
 # Contents
 1. [Pwnとは](#Pwnとは)
@@ -66,6 +67,15 @@ Pwnでメインとなるのは実行可能ファイルをクラックすると�
 
 [Reversingとかpwnとかを解くときのメモ(かきかけ)](http://satos.hatenablog.jp/?page=1481554800)
 　ここに書いてあることが大体書いてあります。
+
+# Exploitの流れ
+
+実際にどのようにExploitしていけばいいか解説します。  
+基本的にroot強奪までは以下の流れだと思います。
+* [脆弱性(Vulnerability)の発見](https://github.com/TK-CTF/CTF/wiki/Vulnerability)  
+* [Information leak](https://github.com/TK-CTF/CTF/wiki/Information-leak)
+* [IP control \ Overwrite](https://github.com/TK-CTF/CTF/wiki/IP-control-%5C-Overwrite)
+* [shellcode \ system() の実行](https://github.com/TK-CTF/CTF/wiki/shellcode-%5C-system()-Execution)
 
 # ELF機構 - 脆弱性とメタとメタのメタ
 
