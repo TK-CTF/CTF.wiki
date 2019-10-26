@@ -1,5 +1,27 @@
 ## Tool
 - OWASP ZAP
+## Reference
+- [RFC](https://www.ietf.org/standards/rfcs)
+- [CVE](https://cve.mitre.org/)
+## IP Address
+- ソケットに割り当てられる
+- 32 bitのアドレス
+- 8 bit毎に`.`で区切られる
+- サブネットマスクで分割される
+  - `1`がグローバルIPアドレス
+  - `0`がプライベートIPアドレス
+## Port
+- ソケットに割り当てられる
+
+| Port | Service |
+|:-:|:-:|
+| 20 | ftp-data |
+| 21 | ftp |
+| 22 | ssh |
+| 23 | telnet |
+| 80 | http |
+| 443 | https |
+
 ## HTTPリクエスト
 サイトからサーバーへ送られるデータで
 - リクエストライン
