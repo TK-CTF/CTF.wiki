@@ -1,5 +1,5 @@
 ## Tools
-- curl
+- [curl](https://github.com/TK-CTF/CTF/wiki/Tools#curl)
 ## curl
 HTTP通信のためのコマンド
 - GET `curl [url]`
