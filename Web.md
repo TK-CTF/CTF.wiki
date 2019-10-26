@@ -1,12 +1,12 @@
 ## Introduction
-### Tool
+### Tools
 - Python 3.7.4
 - Node.js 10.16.3
-- [curl](https://github.com/TK-CTF/CTF/wiki/Web#curl)
+- curl
 - Hashpump(?)
 - F12(?)
 - Wireshark 3.0.5
-### CTFでよく出題される脆弱性
+### Frequently-Asked
 1. [SQL Injection](https://github.com/TK-CTF/CTF/wiki/Web#sql-injection)
 2. [Remote Code Execution(RCE)](https://github.com/TK-CTF/CTF/wiki/Web#remote-code-executionrce)
 3. [Cross-Site Scripting(XSS)](https://github.com/TK-CTF/CTF/wiki/Web#cross-site-scriptingxss)
@@ -14,15 +14,15 @@
 5. [Server-Side Request Forgery(SSRF)](https://github.com/TK-CTF/CTF/wiki/Web#server-side-request-forgery)
 6. [Local/Remote File Inclusion](https://github.com/TK-CTF/CTF/wiki/Web#localremote-file-inclusion)
 7. [Insecure Deserialization](https://github.com/TK-CTF/CTF/wiki/Web#insecure-deserialization)
-8. [Server-Side Template Injection]()
+8. [Server-Side Template Injection](https://github.com/TK-CTF/CTF/wiki/Web#server-side-template-injection)
 9. [Directory Traversal](https://github.com/TK-CTF/CTF/wiki/Web#directory-traversal)
-- [Prototype Pollution Attack]()
-- [Race Condition]()
+- [Prototype Pollution Attack](https://github.com/TK-CTF/CTF/wiki/Web#prototype-pollution-attack)
+- [Race Condition](https://github.com/TK-CTF/CTF/wiki/Web#race-condition)
 - [XML External Entity(XXE)](https://github.com/TK-CTF/CTF/wiki/Web#xml-external-entityxxe)
-- [Directory Brute-Force Attack]()
-- [CSS Injection]()
-- [Hash length extension Attack]()
-- [LDAP Injection]()
+- [Directory Brute-Force Attack](https://github.com/TK-CTF/CTF/wiki/Web#directory-brute-force-attack)
+- [CSS Injection](https://github.com/TK-CTF/CTF/wiki/Web#css-injection)
+- [Hash length extension Attack](https://github.com/TK-CTF/CTF/wiki/Web#hash-length-extension-attack)
+- [LDAP Injection](ldap-injection)
 
 5~8 \-については要確認
 ### 入力の種類とそれにまつわる脆弱性
