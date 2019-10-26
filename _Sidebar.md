@@ -16,6 +16,7 @@
 
 * **[[Web]]**
   * [[NetworkおよびWebの基礎(?)]]
+  * [[Details]]
 </br>
 
 * **[[Python]]**
