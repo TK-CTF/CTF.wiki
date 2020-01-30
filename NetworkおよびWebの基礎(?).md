@@ -3,6 +3,32 @@
 ## Reference
 - [RFC](https://www.ietf.org/standards/rfcs)
 - [CVE](https://cve.mitre.org/)
+## OSI参照モデル
+### 階層とその例
+- Application Layer..Front-End
+  - HTTP
+  - DNS
+- Presentation Layer..Cryptography/Format
+  - ASCII
+  - JPEG
+- Session Layer..CommunicationControl/Start&End
+- Transport Layer..ReliabilityAssurance/ErrorHandling
+  - TCP
+  - UDP
+- Network Layer..AddressResolution
+  - IPv4
+  - IPv6
+- Data Link Layer..?
+- Physical Layer..Back-End
+## プロトコル
+通信で用いられる共通言語
+- TCP
+- IP
+## トラフィック
+通信の対象
+- ブロードキャスト(->all)
+- マルチキャスト(->some)
+- ユニキャスト(->one)
 ## IP Address
 - ソケットに割り当てられる
 - 32 bitのアドレス
