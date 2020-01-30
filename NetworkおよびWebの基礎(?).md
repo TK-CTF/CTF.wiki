@@ -6,6 +6,7 @@ Networkはhardより(?)
 - [RFC](https://www.rfc-editor.org/)
 - [CVE](https://cve.mitre.org/)
 ## OSI参照モデル
+各層ごとにHeaderやMetadataを付与する.
 ### 階層とその例
 - **Application Layer**..Front-End
   - HTTP
@@ -22,6 +23,8 @@ Networkはhardより(?)
   - IPv6
 - Data Link Layer..?
 - Physical Layer..Back-End
+### TCP/IPモデル
+![](https://thinkit.co.jp/sites/default/files/580001.png)
 ## プロトコル
 通信で用いられる共通言語
 - TCP
