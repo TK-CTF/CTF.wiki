@@ -1,21 +1,23 @@
+Webはsoftより(?)  
+Networkはhardより(?)  
 ## Tool
 - OWASP ZAP
 ## Reference
-- [RFC](https://www.ietf.org/standards/rfcs)
+- [RFC](https://www.rfc-editor.org/)
 - [CVE](https://cve.mitre.org/)
 ## OSI参照モデル
 ### 階層とその例
-- Application Layer..Front-End
+- **Application Layer**..Front-End
   - HTTP
   - DNS
-- Presentation Layer..Cryptography/Format
+- **Presentation Layer**..Cryptography/Format
   - ASCII
   - JPEG
 - Session Layer..CommunicationControl/Start&End
-- Transport Layer..ReliabilityAssurance/ErrorHandling
+- **Transport Layer**..ReliabilityAssurance/ErrorHandling
   - TCP
   - UDP
-- Network Layer..AddressResolution
+- **Network Layer**..AddressResolution
   - IPv4
   - IPv6
 - Data Link Layer..?
