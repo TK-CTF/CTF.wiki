@@ -1,7 +1,7 @@
 Welcome to the CTF wiki!
 
 # Summary
-Library And Tools For CTF
+Library and Tools for CTF
 # Environment
 - Ubuntu(WSL) 18.04
 - Python      3.7.4
