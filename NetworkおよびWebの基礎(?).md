@@ -5,6 +5,13 @@ Networkはhardより(?)
 ## Reference
 - [RFC](https://www.rfc-editor.org/)
 - [CVE](https://cve.mitre.org/)
+### 代表例
+- Protocol: HTTP
+- Language: JavaScript PHP
+- Format: ASCII JPEG
+- Server: nginx Apache
+- OS: Linux Windows
+
 ## OSI参照モデル
 各層ごとにHeaderやMetadataを付与する.
 ### 階層とその例
@@ -53,7 +60,14 @@ Networkはhardより(?)
 | 80 | http |
 | 443 | https |
 
-## HTTPリクエスト
+## HTTP
+状態を持たない通信を行うためのプロトコル  
+### 注目すべきヘッダ
+- Content-Type
+- Host
+- Set-Cookie
+- Cookie
+### HTTPリクエスト
 サイトからサーバーへ送られるデータで
 - リクエストライン
 - ヘッダ
@@ -61,7 +75,7 @@ Networkはhardより(?)
 - ボディ
 
 がこの順に含まれる
-### リクエストライン
+#### リクエストライン
 `GET /31/31-001.php HTTP/1.1`
 - メソッド `GET`
 - URL(URI) `/31/31-001.php`
@@ -72,7 +86,7 @@ Networkはhardより(?)
 - POST
 - HEAD
 - (TRACE)
-## HTTPレスポンス
+### HTTPレスポンス
 サーバーからサイトへ送られるデータで
 - レスポンスライン
 - ヘッダ
@@ -80,7 +94,7 @@ Networkはhardより(?)
 - ボディ
 
 がこの順に含まれる
-### レスポンスライン
+#### レスポンスライン
 `HTTP/1.1 200 OK`
 - プロトコルバージョン `HTTP/1.1`
 - ステータスコード `200`
@@ -94,8 +108,8 @@ Networkはhardより(?)
 - 500 Internal Server Error
 ## hiddenパラメータ
 ## Cookie
-SessionIDや一時データをブラウザ側が保存する機能
-認証したタイミングでSessionIDを変更することでID固定化攻撃を対策できる
+SessionIDや一時データをブラウザ側が保存する機能  
+認証したタイミングでSessionIDを変更することでID固定化攻撃を対策できる  
 ## 受動的攻撃
 ### Same Origin Policy
 クライアントスクリプトからまたがったアクセスを以下の条件を満たす場合に制限する
