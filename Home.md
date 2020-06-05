@@ -1,7 +1,7 @@
 Welcome to the CTF wiki!
 
 # [Detail](https://ejje.weblio.jp/content/detail)
-Library and Tools for CTF
+[Library](https://ejje.weblio.jp/content/library) [and](https://ejje.weblio.jp/content/and) [Tools](https://ejje.weblio.jp/content/tool) [for](https://ejje.weblio.jp/content/for) [CTF](https://ejje.weblio.jp/content/CTF)
 # Environment
 - Ubuntu(WSL) 18.04
 - Python      3.7.4
