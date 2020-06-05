@@ -8,7 +8,7 @@ Library and Tools for CTF
 - Vim         8.0
 # 
 - Home
-- Cryptography
+- [Cryptgraphy](https://github.com/TK-CTF/CTF/wiki/Cryptography)
 - Forensics
 - Pwn
   - Vulnerability
