@@ -7,10 +7,10 @@ Library and Tools for CTF
 - Python      3.7.4
 - Vim         8.0
 # 
-- Home
+- [Home]()
 - [Cryptgraphy](https://github.com/TK-CTF/CTF/wiki/Cryptography)
-- Forensics
-- Pwn
+- [Forensics](https://github.com/TK-CTF/CTF/wiki/Forensics)
+- [Pwn](https://github.com/TK-CTF/CTF/wiki/Pwn)
   - Vulnerability
   - Information leak
   - IP control \ Overwrite
