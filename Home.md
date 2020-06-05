@@ -1,6 +1,6 @@
 Welcome to the CTF wiki!
 
-# Detail
+# [Detail](https://ejje.weblio.jp/content/detail)
 Library and Tools for CTF
 # Environment
 - Ubuntu(WSL) 18.04
