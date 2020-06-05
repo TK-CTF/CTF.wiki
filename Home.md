@@ -10,11 +10,12 @@ Library and Tools for CTF
 - [Cryptgraphy](https://github.com/TK-CTF/CTF/wiki/Cryptography)
 - [Forensics](https://github.com/TK-CTF/CTF/wiki/Forensics)
 - [Pwn](https://github.com/TK-CTF/CTF/wiki/Pwn)
-  - Vulnerability
-  - Information leak
-  - IP control \ Overwrite
-  - shellcode \ system() Execution
+  - [Vulnerability](https://github.com/TK-CTF/CTF/wiki/Vulnerability)
+  - [Information leak](https://github.com/TK-CTF/CTF/wiki/Information-leak)
+  - [IP control \ Overwrite](https://github.com/TK-CTF/CTF/wiki/IP-control-%5C-Overwrite)
+  - [shellcode \ system() Execution](https://github.com/TK-CTF/CTF/wiki/shellcode-%5C-system%28%29-Execution)
 - [Web](https://github.com/TK-CTF/CTF/wiki/Web)
-  - NetworkおよびWebの基礎(?)
-  - Details
-- Python
+  - [NetworkおよびWebの基礎(?)](https://github.com/TK-CTF/CTF/wiki/Network%E3%81%8A%E3%82%88%E3%81%B3Web%E3%81%AE%E5%9F%BA%E7%A4%8E%28%3F%29)
+  - [Details](https://github.com/TK-CTF/CTF/wiki/Details)
+  - [パケット解決](https://github.com/TK-CTF/CTF/wiki/%E3%83%91%E3%82%B1%E3%83%83%E3%83%88%E8%A7%A3%E6%9E%90)
+- [Python](https://github.com/TK-CTF/CTF/wiki/Python)
